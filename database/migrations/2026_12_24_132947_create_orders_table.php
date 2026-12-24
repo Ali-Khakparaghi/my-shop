@@ -15,7 +15,14 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->string('status')->default('pending');
-            
+            $table->foreignId('city_id')->nullable()->constrained()->setNullOnDelete();
+            $table->string('phone')->nullable();
+            $table->string('address')->nullable();
+            $table->string('postal_code')->nullable();
+            $table->text('notes')->nullable();
+            $table->text('delivery_info')->nullable();
+            $table->integer('shipping_cost')->nullable();
+            $table->integer('total')->nullable();
             $table->timestamps();
         });
     }
